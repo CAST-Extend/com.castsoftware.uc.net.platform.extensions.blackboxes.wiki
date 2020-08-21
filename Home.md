@@ -26,7 +26,7 @@ This must be used even when the Dataflow Analyzer is not enabled, since .NET Ana
 <a name="situation"></a>
 # In what situation should you install this extension?
 When your .NET application uses XXXXXX  to write to log files.    
-This can be with both a reference to the NuGet package in .csproj file:   
+This can be detected with both a reference to the NuGet package in .csproj file:   
 `<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="2.2.0" />`  
 
 and with the using clause in .cs code file :   
@@ -37,6 +37,8 @@ How can one notice such a configuration is required ?
 When a Microsoft.Extensions.Logging log method is listed in the SecurityAnalysis log in the paragraph 'Method without neither implementation nor definition for the current flaw search:':     
 [Microsoft.Extensions.Logging.Abstractions]Microsoft.Extensions.Logging.LoggerExtensions.LogError([Microsoft.Extensions.Logging.Abstractions]Microsoft.Extensions.Logging.ILogger,[System.Runtime]System.String,[System.Runtime]System.Object[])    
 [Microsoft.Extensions.Logging.Abstractions]Microsoft.Extensions.Logging.LoggerExtensions.LogError([Microsoft.Extensions.Logging.Abstractions]Microsoft.Extensions.Logging.ILogger,[System.Runtime]System.Exception,[System.Runtime]System.String,[System.Runtime]System.Object[])    
+(and more...) 
+
 
 It mean the methods are external (no implementation = .cs files) and no definition exist for the method's semantic.   
 These log methods need a definition : this a Log.write type of method, writing a Log record.     
@@ -95,13 +97,22 @@ As for any analysis, the following checks must be performed in order to ensure c
 **SecurityAnalyzer.log**     
 1) Check that the custom blackbox named **`NET.platform.extensions.Logging.2.1.0`** (version will vary) has been loaded correctly as follow:              
 
-2019-09-02 19:24:30,179 [1] INFO  Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc..blackboxes.2.1.0\configuration\blackboxes\MS.Enterprise.Library.Data+Logger.blackbox.xml    
-2019-09-02 19:24:30,180 [1] INFO  Validating NET.platform.extensions.Logging.2.1.0    
-TO BE UPDATED for this BB file     
+2020-08-21 09:17:16,872 [1] INFO  Adding blackbox  C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.net.platform.extensions.blackboxes.2.1.0\configuration\blackboxes\NET.platform.extensions.Logging.blackbox.xml
+2020-08-21 09:17:16,872 [1] INFO  Validating NET.platform.extensions.Logging.2.1.0  
+
+Please note that the .Net Analyzer (as of 1.2.8-funcrel) still produces a WARN message for this loading (with DataflowRunner does not) :    
+2020-08-21 09:14:44.668322	Warning	MODULMSG ; Job execution	A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)   
+ 2020-08-21 09:14:44.668322	Warning	MODULMSG ; Job execution	A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+ 2020-08-21 09:14:44.668322	Warning	MODULMSG ; Job execution	A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+ 2020-08-21 09:14:44.668322	Warning	MODULMSG ; Job execution	A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)     
+ 2020-08-21 09:14:44.668322	Warning	MODULMSG ; Job execution	A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+ 2020-08-21 09:14:44.668322	Warning	MODULMSG ; Job execution	A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    	
+ 2020-08-21 09:14:44.668322	Warning	MODULMSG ; Job execution	A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+
 
 
 2) Check that the search **!!!Process flaw 15 of 22: Log forging** has couple of entrypoints (the number of calls to logging target methods (info, warn, debug, fatal, verbose, ...). This is the number of flaw searches.     
-**`Tested= 0 entrypoints, Found= 0 flaws`**     (or very low number of targets) would be the sign that either the application does not use .Net Plateform Extensions Logging directly, or that the blackbox did not apply correctly.    
+**`Tested= 0 entrypoints, Found= 0 flaws`**     (or very low number of targets) would be the sign that either the application does not use .Net Platform Extensions Logging directly, or that the blackbox did not apply correctly.    
 
 
 
@@ -132,10 +143,7 @@ none
 
 - methods other than logging should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use on-the-fly algo).    
 -  define additional methods (see comments in blackbox file)
-
-- IMPORTANT findings, since AIPCORE-1585 (8.3.20 & 1.2.4), the target should be named **Database.link** for C/S links. 
-This should be done in the blackbox file...         
-
+   
 
 ## Release Notes
 
