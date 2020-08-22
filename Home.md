@@ -25,8 +25,10 @@ This must be used even when the Dataflow Analyzer is not enabled, since .NET Ana
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-When your .NET application uses XXXXXX  to write to log files.    
-This can be detected with both a reference to the NuGet package in .csproj file:   
+When your .NET application uses [.Net Platrform Extensions](https://github.com/dotnet/extensions) to write to log files.    
+This can be detected with both a reference to a NuGet package in .csproj file:   
+`<PackageReference Include="Microsoft.Extensions.Logging" Version="3.2.0" />`  
+or
 `<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="2.2.0" />`  
 
 and with the using clause in .cs code file :   
@@ -45,7 +47,7 @@ These log methods need a definition : this a Log.write type of method, writing a
 
    
 
-List of supported libraries and classes (partial support) for the last release :    
+**List of supported libraries and classes** (partial support) for the last release :    
 
 | Library name             | namespace or class               | promoted in AIP since V. |promoted in .Net Analyzer since V. |
 | -------------------------|:-------------------------------- |:------------------------ |:--------------------------------- |
@@ -53,7 +55,19 @@ List of supported libraries and classes (partial support) for the last release :
 
 
 
-Upside (not yet supported) :      to be completed (see also limitations below)   
+**Upside** (not yet supported) :  
+| Library name             | namespace or class               | support                           |
+| -------------------------|:-------------------------------- |:--------------------------------- |
+| .NET Platform Extensions | Microsoft.Extensions.Logging      | not yet                          |
+| .NET Platform Extensions | Microsoft.Extensions.Logging.Abstractions      | partial (v2.1.0)    |
+| .NET Platform Extensions | Microsoft.Extensions.Logging.Configuration     | not yet             |
+| .NET Platform Extensions | Microsoft.Extensions.Logging.Console           | not yet             |
+| .NET Platform Extensions | Microsoft.Extensions.Logging.Debug             | not yet             |
+| .NET Platform Extensions | Microsoft.Extensions.Logging.EventLog          | not yet             |
+| .NET Platform Extensions | Microsoft.Extensions.Logging.EventSource       | not yet             |
+| .NET Platform Extensions | Microsoft.Extensions.Logging.Testing           | not yet             |
+| .NET Platform Extensions | Microsoft.Extensions.Logging.TraceSource       | not yet             |
+
 
 <a name="AIPcompatibility"></a>
 # CAST AIP versions compatibility
