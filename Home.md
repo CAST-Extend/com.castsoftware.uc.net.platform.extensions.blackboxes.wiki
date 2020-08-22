@@ -136,7 +136,7 @@ Please note that the .Net Analyzer (as of 1.2.8-funcrel) still produces a WARN m
 Flaw searches for following QRs will be enabled for .NET applications using .Net Platform Extensions Nuget package.     
 "Avoid Log forging vulnerabilities"     
 
-Less unsure links submitted to ALV (Automatic Link Validator) and DLM (if SLV fails to ignore them, and thus skip them) thanks to the `NoLink` param (LogForging target is the same as NoLink param).
+Less unsure links submitted to ALV (Automatic Link Validator) and DLM (if ALV fails to ignore them, and thus skip them) thanks to the `NoLink` param (LogForging target is the same as NoLink param).
        
 
 Starting from these newly defined targets, the searches will try to resolve the parameters and eventually find a tainted input.      
