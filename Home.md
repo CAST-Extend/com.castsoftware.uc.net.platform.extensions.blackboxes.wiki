@@ -25,7 +25,7 @@ This must be used even when the Dataflow Analyzer is not enabled, since .NET Ana
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-When your .NET application uses [.Net Platrform Extensions](https://github.com/dotnet/extensions) to write to log files.    
+When your .NET application uses [.Net Platform Extensions](https://github.com/dotnet/extensions) to write to log files.    
 This can be detected with both a reference to a NuGet package in .csproj file:   
 `<PackageReference Include="Microsoft.Extensions.Logging" Version="3.2.0" />`  
 or
@@ -35,15 +35,15 @@ and with the using clause in .cs code file :
 `using Microsoft.Extensions.Logging;`   
 
    
-How can one notice such a configuration is required ?
-When a Microsoft.Extensions.Logging log method is listed in the SecurityAnalysis log in the paragraph 'Method without neither implementation nor definition for the current flaw search:':     
+How can one notice such a configuration is required ?   
+When a Microsoft.Extensions.Logging log method is listed in the SecurityAnalysis log in the paragraph `'Method without neither implementation nor definition for the current flaw search:'`:     
 [Microsoft.Extensions.Logging.Abstractions]Microsoft.Extensions.Logging.LoggerExtensions.LogError([Microsoft.Extensions.Logging.Abstractions]Microsoft.Extensions.Logging.ILogger,[System.Runtime]System.String,[System.Runtime]System.Object[])    
 [Microsoft.Extensions.Logging.Abstractions]Microsoft.Extensions.Logging.LoggerExtensions.LogError([Microsoft.Extensions.Logging.Abstractions]Microsoft.Extensions.Logging.ILogger,[System.Runtime]System.Exception,[System.Runtime]System.String,[System.Runtime]System.Object[])    
 (and more...) 
 
 
-It mean the methods are external (no implementation = .cs files) and no definition exist for the method's semantic.   
-These log methods need a definition : this a Log.write type of method, writing a Log record.     
+It means the methods are external (no implementation = no .cs files) and no definition exist for the method's semantic.   
+These log methods need a definition for the security analyzer to start a flaw search: this a Log.write type of method, writing a Log record.     
 
    
 
@@ -51,7 +51,7 @@ These log methods need a definition : this a Log.write type of method, writing a
 
 | Library name             | namespace or class               | promoted in AIP since V. |promoted in .Net Analyzer since V. |
 | -------------------------|:-------------------------------- |:------------------------ |:--------------------------------- |
-| .NET Platform Extensions | Microsoft.Extensions.Logging.LoggerExtensions      | not yet  |not yet                      |
+| .NET Platform Extensions | Microsoft.Extensions.Logging.Abstractions      | not yet  |not yet                      |
 
 
 
