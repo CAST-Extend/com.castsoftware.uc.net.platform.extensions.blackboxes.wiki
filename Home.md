@@ -51,8 +51,8 @@ These log methods need a definition for the security analyzer to start a flaw se
 
 | Library name             | namespace or class               | promoted in AIP since V. |promoted in .Net Analyzer since V. |
 | -------------------------|:-------------------------------- |:------------------------ |:--------------------------------- |
-| .NET Platform Extensions | Microsoft.Extensions.Logging.Abstractions      | not yet  |not yet                      |
-
+| .NET Platform Extensions | Microsoft.Extensions.Logging.LoggerExtensions      | not yet  |not yet                      |
+| .NET Platform Extensions | Microsoft.Extensions.Logging.ILogger               | not yet  |not yet                      |
 
 
 **Upside** (not yet supported) :  
@@ -163,7 +163,10 @@ none
 
 ## Version 2.1.0 Release Notes
 * Initial publication, after private test on first application
-*  Defines 4 target methods for Log Forging
+* Defines 4 target methods for Log Forging
 
 ## Version 2.2.0 Release Notes
+* Add 1 target method for Log Forging, for ILogger interface.
+
+## Version 2.3.0 Release Notes
 * future release, based on feedback of previous ones
